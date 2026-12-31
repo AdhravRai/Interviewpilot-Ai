@@ -10,7 +10,11 @@ import src.prompts.resume_prompt as rp
 
 print(rp.__file__)
 
-structured_llm = llm.with_structured_output(ResumeAnalysis)
+structured_llm = llm.with_structured_output(
+    ResumeAnalysis,
+    method="json_schema",
+    strict=False
+)
 
 
 def extract_resume_text(pdf_path: str) -> str:
@@ -27,12 +31,6 @@ def resume_agent(state: InterviewState):
         logging.info("Resume Agent Started")
         pdf_path = state["resume_path"]
         resume_text = extract_resume_text(pdf_path)
-        print("===== PROMPT =====")
-        print(RESUME_ANALYSIS_PROMPT)
-        print("==================")
-        test = RESUME_ANALYSIS_PROMPT.format(resume="TEST")
-        print(test)
-
         prompt = RESUME_ANALYSIS_PROMPT.format(resume=resume_text)
         result = structured_llm.invoke(prompt)
 

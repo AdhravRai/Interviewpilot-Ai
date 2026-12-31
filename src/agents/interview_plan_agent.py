@@ -22,7 +22,11 @@ def interview_plan_agent(state:InterviewState):
 
         Candidate's profile :
         {candidate_profile}"""
-        interview_plan_llm=llm.with_structured_output(InterviewPlanner)
+        interview_plan_llm = llm.with_structured_output(
+            InterviewPlanner,
+            method="json_schema",
+            strict=False
+        )
         logging.info("Interview Planner Agent :Generating plan for the interview")
         result=interview_plan_llm.invoke(prompt)
         plan = result.interview_topics

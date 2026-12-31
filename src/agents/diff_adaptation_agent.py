@@ -6,7 +6,11 @@ from src.prompts.difficulty_adaptation_prompt import DIFFICULTY_ADAPTATION_PROMP
 from src.models import DifficultyAdaptationResult
 from src.state import InterviewState
 
-structured_llm=llm.with_structured_output(DifficultyAdaptationResult)
+structured_llm = llm.with_structured_output(
+    DifficultyAdaptationResult,
+    method="json_schema",
+    strict=False
+)
 
 def difficulty_adaptation_agent(state:InterviewState):
     try:

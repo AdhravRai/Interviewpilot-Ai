@@ -30,7 +30,11 @@ def evaluation_agent(state:InterviewState):
                     Candidate answer :
                     {current_answer}"""
                     logging.info("Evaluating the answer")
-                    evaluation_llm=llm.with_structured_output(EvaluationResult)
+                    evaluation_llm = llm.with_structured_output(
+                        EvaluationResult,
+                        method="json_schema",
+                        strict=False
+                    )
                     response =evaluation_llm.invoke(prompt)      
                     question_index +=1
 

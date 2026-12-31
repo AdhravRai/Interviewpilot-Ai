@@ -16,7 +16,11 @@ def skill_gap_agent(state:InterviewState):
         }
         prompt =f" Instructions :{SKILL_GAP_PROMPT}  Candidate profiel :{candidate_profile}"
         logging.info("Starting Skill Gap Analysis")
-        skill_gap_llm=llm.with_structured_output(SkillGapResult)
+        skill_gap_llm = llm.with_structured_output(
+            SkillGapResult,
+            method="json_schema",
+            strict=False
+        )
         response =skill_gap_llm.invoke(prompt)
         
         logging.info("Skill Gap Analysis completed successfully")

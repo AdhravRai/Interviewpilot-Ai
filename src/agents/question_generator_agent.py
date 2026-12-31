@@ -21,7 +21,11 @@ def question_generator(state:InterviewState):
       {interviewplan}
   
       """
-      structured_llm=llm.with_structured_output(QuestionGenerationResult)
+      structured_llm = llm.with_structured_output(
+          QuestionGenerationResult,
+          method="json_schema",
+          strict=False
+      )
       logging.info("Question Generator Agent start")      
       result=structured_llm.invoke(prompt)
       logging.info("Question Generation completed successfully ")

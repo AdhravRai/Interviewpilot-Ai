@@ -7,8 +7,11 @@ from src.state import InterviewState
 from src.prompts.feedback_prompt import FEEDBACK_PROMPT
 
 
-structured_llm=llm.with_structured_output(FeedbackResult)
-
+structured_llm = llm.with_structured_output(
+    FeedbackResult,
+    method="json_schema",
+    strict=False
+)
 def feedback_agent(state:InterviewState):
     try:
         logging.info("Feedback Agent Started")
