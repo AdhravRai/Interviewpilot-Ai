@@ -6,8 +6,11 @@ from src.exceptions import CustomException
 from src.state import InterviewState
 from src.prompts.roadmap_prompt import ROADMAP_PROMPT
 
-
-structured_llm=llm.with_structured_output(RoadmapResult)
+structured_llm = llm.with_structured_output(
+    RoadmapResult,
+    method="json_schema",
+    strict=False
+)
 
 def roadmap_agent(state:InterviewState):
     try:
